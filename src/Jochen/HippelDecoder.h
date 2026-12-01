@@ -181,13 +181,13 @@ class HippelDecoder : public Decoder {
         int sndSeqs;
         int volSeqs;
         int samples;
+        // As defined in header e.g. The actual number of songs we
+        // consider valid is maintained via vSongs vector.
         int songs;
     } stats;
 
     uword randomWord;
         
-    std::vector<ubyte> vSongNumbers;
-
     ubyte trackStepLen, trackColumnSize;
     int trackTabLen;
     int firstStep, lastStep;

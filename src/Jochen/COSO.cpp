@@ -202,9 +202,18 @@ bool HippelDecoder::COSO_init(int songNumber) {
         samples[sam].repOffs = readBEuword(fcBuf,sh+6);
         samples[sam].repLen = readBEuword(fcBuf,sh+8);
         samples[sam].assertBoundaries(fcBuf);
-        // Fix one-shot samples.
-        if (samples[sam].repLen == 1) {
-            fcBuf[samples[sam].startOffs+samples[sam].repOffs] = fcBuf[samples[sam].startOffs+samples[sam].repOffs+1] = 0;
+
+        if ( SSMP_HEX == readBEudword(fcBuf,startOffs) ) {  // "SSMP"?
+            traits.foundSSMP = true;
+            // NB! Only a single COSO file puts SSMP into the sample pack header.
+            // And therefore we don't check for SSMP at playtime either.
+            // So, this check only keeps the SSMP tag intact in memory.
+        }
+        else {
+            // Fix one-shot samples.
+            if (samples[sam].repLen == 1) {
+                fcBuf[samples[sam].startOffs+samples[sam].repOffs] = fcBuf[samples[sam].startOffs+samples[sam].repOffs+1] = 0;
+            }
         }
         sh += traits.sampleStructSize;
     }

@@ -38,6 +38,7 @@ AC_SUBST(CXXFLAGS)
 LT_INIT([])
 
 AC_CONFIG_FILES([Makefile libtfmxaudiodecoder.pc \
+test/Makefile \
 src/Makefile \
 src/Chris/Makefile \
 src/Chris/DNS/Makefile \

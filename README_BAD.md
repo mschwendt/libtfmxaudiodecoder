@@ -1,5 +1,16 @@
 # Faulty/damaged files (MD5 hash and filename)
 
+This document covers a few special cases only.
+
+Generally, a file may be damaged in unknown ways. Not all sorts of damage
+can be detected, because none of the music formats feature checksums. The
+music decoders accept files which pass plausibility checks and which don't
+classify as invalid. In corner-cases, partial checksums are used to recognize
+specific files that have been confirmed as bad/wrong. Corrupted files may
+cause audible artifacts. Afterall, individual bytes may be wrong and individual
+bits may be flipped.
+
+---
 
 #### The Adventures of Quik & Silva
 

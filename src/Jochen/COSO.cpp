@@ -194,6 +194,15 @@ bool HippelDecoder::COSO_init(int songNumber) {
         }
     }
 
+    // Check for rare tag "SOPMAXDIG",0 at beginning of sample data.
+    // If found, skip it. Affects only compressed "Wings of Death" level 1-6.
+    // In level 7 and the cust.ingame_1-7 pack the tag is found before the
+    // actual sample data.
+    if (readBEudword(fcBuf,offsets.sampleData) == 0x534f504d &&
+        readBEudword(fcBuf,offsets.sampleData+4) == 0x41584449 &&
+        readBEuword(fcBuf,offsets.sampleData+8) == 0x4700) {
+        offsets.sampleData += 10;
+    }
     udword sh = offsets.sampleHeaders;
     for (int sam = 0; sam < stats.samples; sam++) {
         udword startOffs = readBEudword(fcBuf,sh)+offsets.sampleData;

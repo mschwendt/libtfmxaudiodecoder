@@ -144,3 +144,6 @@ incompatible with TFMX Pro because it requires v1/v2 non-scaled vibrato/portamen
 
 The family of player variants known as TFMX Pro is incompatible with v1/v2 because
 of various implementation details that differ.
+
+Screen-shots of TFMX-Editor within an Amiga emulator:
+![](images/TFMX-editor_tracks.png)![](images/TFMX-editor_patterns.png)![](images/TFMX-editor_macros.png)![](images/TFMX-editor_samplelist.png)

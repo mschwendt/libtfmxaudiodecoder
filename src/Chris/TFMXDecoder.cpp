@@ -21,9 +21,9 @@ namespace tfmxaudiodecoder {
 
 class PaulaVoice;
 
-const std::string TFMXDecoder::FORMAT_NAME = "TFMX/Huelsbeck (AMIGA)";
-const std::string TFMXDecoder::FORMAT_NAME_PRO = "TFMX Pro/Huelsbeck (AMIGA)";
-const std::string TFMXDecoder::FORMAT_NAME_7V = "TFMX 7V/Huelsbeck (AMIGA)";
+const std::string TFMXDecoder::FORMAT_NAME = "TFMX/Huelsbeck (Amiga)";
+const std::string TFMXDecoder::FORMAT_NAME_PRO = "TFMX Pro/Huelsbeck (Amiga)";
+const std::string TFMXDecoder::FORMAT_NAME_7V = "TFMX 7V/Huelsbeck (Amiga)";
 const std::string TFMXDecoder::TAG = "TFMX";
 const std::string TFMXDecoder::TAG_TFMXSONG = "TFMX-SONG ";
 const std::string TFMXDecoder::TAG_TFMXSONG_LC = "tfmxsong";

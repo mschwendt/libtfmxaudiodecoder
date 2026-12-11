@@ -20,7 +20,7 @@
 
 namespace tfmxaudiodecoder {
 
-const std::string HippelDecoder::FC14_FORMAT_NAME = "Future Composer 1.4 (AMIGA)";
+const std::string HippelDecoder::FC14_FORMAT_NAME = "Future Composer 1.4 (Amiga)";
 const std::string HippelDecoder::FC14_TAG = "FC14";
 
 bool HippelDecoder::FC_init(int songNumber) {
@@ -131,7 +131,7 @@ bool HippelDecoder::FC_init(int songNumber) {
         // safe than sorry.
         //
         // It is done because a cheap mixer is implemented which can
-        // be used in the same way AMIGA custom chip Paula is used to
+        // be used in the same way Amiga custom chip Paula is used to
         // play quick-and-dirty one-shot samples.
         //
         // (NOTE) There is a difference in how one-shot samples are treated

@@ -630,7 +630,7 @@ const uword HippelDecoder::periods[0x80] = {
     // useless for direct access. Transpose values would be required.
     // However, the FC 1.4 player still has hardcoded 0x0d60 as the lowest
     // sample period and does a range-check prior to writing a period to
-    // the AMIGA custom chip. In short: This octave is useless!  Plus:
+    // the Amiga custom chip. In short: This octave is useless!  Plus:
     // Since some music modules access the periods at offset 0x54 via
     // transpose, the useless octave cause breakage.
     // 0x1ac0, 0x1940, 0x17d0, 0x1680, 0x1530, 0x1400, 0x12e0, 0x11d0,

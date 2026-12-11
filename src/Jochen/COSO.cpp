@@ -23,7 +23,7 @@
 
 namespace tfmxaudiodecoder {
 
-const std::string HippelDecoder::COSO_FORMAT_NAME = "Compressed TFMX/Hippel (AMIGA)";
+const std::string HippelDecoder::COSO_FORMAT_NAME = "Compressed TFMX/Hippel (Amiga)";
 const std::string HippelDecoder::COSO_TAG = "COSO";
 
 bool HippelDecoder::COSO_init(int songNumber) {

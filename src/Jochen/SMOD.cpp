@@ -18,7 +18,7 @@
 
 namespace tfmxaudiodecoder {
 
-const std::string HippelDecoder::SMOD_FORMAT_NAME = "Future Composer 1.0-1.3 (AMIGA)";
+const std::string HippelDecoder::SMOD_FORMAT_NAME = "Future Composer 1.0-1.3 (Amiga)";
 const std::string HippelDecoder::SMOD_TAG = "SMOD";
 
 // Let Future Composer 1.4 initialization handle version 1.0 to 1.3, too:

@@ -27,7 +27,7 @@ of files that have been used for testing.
 
 ### Future Composer & TFMX
 
-Future Composer on AMIGA was based on a machine code music player by
+Future Composer on Amiga was based on a machine code music player by
 Jochen Hippel that used his TFMX data format (not to be confused with the
 other TFMX by Chris Hülsbeck which expands to ``The Final Musicsystem eXtended``
 and is vastly different, but both guys have known each other. There have been
@@ -99,7 +99,7 @@ Future Composer v1.0 to 1.3 (SMOD)  (C) 1989 The Superions
 Future Composer v1.4 (FC14)  (C) 1990 by Supersero of The Superions  
 
 Future Composer is based on the TFMX music player by Jochen Hippel.
-Most likely the one used in the AMIGA games "Astaroth: The Angel of Death"
+Most likely the one used in the Amiga games "Astaroth: The Angel of Death"
 and "Chambers of Shaolin".
 
 

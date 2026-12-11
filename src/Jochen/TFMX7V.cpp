@@ -20,7 +20,7 @@
 
 namespace tfmxaudiodecoder {
 
-const std::string HippelDecoder::TFMX_7V_FORMAT_NAME = "TFMX 7V/Hippel (AMIGA)";
+const std::string HippelDecoder::TFMX_7V_FORMAT_NAME = "TFMX 7V/Hippel (Amiga)";
 const std::string HippelDecoder::TFMX_7V_ID = "TFMX7V";
 
 // Switch from TFMX or COSO to 7V mode.

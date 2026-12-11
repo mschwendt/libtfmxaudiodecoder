@@ -26,7 +26,7 @@ namespace tfmxaudiodecoder {
 
 class PaulaVoice;
 
-const std::string DNSDecoder::FORMAT_NAME = "Dynamic Synthesizer (AMIGA)";
+const std::string DNSDecoder::FORMAT_NAME = "Dynamic Synthesizer (Amiga)";
 const std::string DNSDecoder::TAG = "DNS";
 
 DNSDecoder::DNSDecoder() {

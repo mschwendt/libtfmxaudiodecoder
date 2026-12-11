@@ -22,7 +22,7 @@
 
 namespace tfmxaudiodecoder {
 
-const std::string HippelDecoder::TFMX_FORMAT_NAME = "TFMX/Hippel (AMIGA)";
+const std::string HippelDecoder::TFMX_FORMAT_NAME = "TFMX/Hippel (Amiga)";
 const std::string HippelDecoder::TFMX_TAG = "TFMX";
 
 bool HippelDecoder::TFMX_init(int songNumber) {

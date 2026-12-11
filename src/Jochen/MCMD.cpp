@@ -17,7 +17,7 @@
 #include "HippelDecoder.h"
 
 // File name extension: .mcmd
-// On AMIGA, file name prefix: MCMD.
+// On Amiga, file name prefix: MCMD.
 //
 // The MCMD format is just a slightly modified TFMX. According to aminet
 // the author is not known. A machine code player object is prepended
@@ -39,7 +39,7 @@
 
 namespace tfmxaudiodecoder {
 
-const std::string HippelDecoder::MCMD_FORMAT_NAME = "MCMD (AMIGA)";
+const std::string HippelDecoder::MCMD_FORMAT_NAME = "MCMD (Amiga)";
 const std::string HippelDecoder::MCMD_TAG = "MCMD";
 
 bool HippelDecoder::MCMD_init(int songNumber) {

@@ -1,4 +1,4 @@
-// Simple AMIGA Paula Audio channel mixer -- Copyright (C) Michael Schwendt
+// Simple Amiga Paula Audio channel mixer -- Copyright (C) Michael Schwendt
 
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 
 namespace tfmxaudiodecoder {
 
-// Simple AMIGA Paula Audio channel mixer with a few enhancements like
+// Simple Amiga Paula Audio channel mixer with a few enhancements like
 // mono output, customizable stereo panning and TFMX "7 Voices" mode.
 
 LamePaulaMixer::LamePaulaMixer()

@@ -120,7 +120,7 @@ void TFMXDecoder::reset() {
 
         voice.ch->off();
         toPaulaLength(voice,1);
-        toPaulaStart(voice,offsets.silence);
+        toPaulaStart(voice,offsets.sampleData);
         voice.ch->paula.volume = 0;
         voice.ch->paula.period = 0;
     }
@@ -228,7 +228,6 @@ bool TFMXDecoder::init(void *data, udword length, int songNumber) {
     // doesn't feature checksums.
 
     offsets.sampleData = h+input.mdatSize;
-    offsets.silence = offsets.sampleData;
     // TFMX clears the first two words for one-shot samples.
     udword o = offsets.sampleData;
     pBuf[o] = pBuf[o+1] = pBuf[o+2] = pBuf[o+3] = 0;
@@ -634,7 +633,7 @@ void TFMXDecoder::toPaulaLength(VoiceVars& v, uword length) {
 
 void TFMXDecoder::takeNextBufChecked(VoiceVars& v) {
     if (v.paulaOrig.offset >= input.len) {  // start outside sample data space
-        v.ch->paula.start = makeSamplePtr( offsets.silence );
+        v.ch->paula.start = makeSamplePtr( offsets.sampleData );
         v.ch->paula.length = 1;
     }
     // end outside sample data space

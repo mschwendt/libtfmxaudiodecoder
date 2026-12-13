@@ -146,23 +146,11 @@ void tfmxaudiodecoder::TFMXDecoder::traitsByChecksum() {
     //
     // Alternative versions of the Z-Out soundtrack are not affected,
     // and their checksums differ.
-    //
-    // This also fixes an uneven sample start address, which isn't illegal,
-    // but an accident that causes audible side-effects. Also is the proper
-    // fix for the Wanted Team's rip "Z-Out 5" where the sample file would be
-    // one byte too short for the sample parameters in this macro.
     else if (crc1 == 0x8648904b ||  // title
              crc1 == 0xb7f700b2 || crc1 == 0x0eabbc61 ||  // ingame
              crc1 == 0x999c8c6b || crc1 == 0xdb5e4afc ||  // ingame
              crc1 == 0x9d652521 || crc1 == 0xa1dc3139) {  // ingame
         variant.noDelayedDMAon = true;  // strictly required!
-        // Repair one instrument. The preceding sample area (in macro 2)
-        // is from 0x789a to 0x884e, and there's no indication that it's
-        // not an off-by-one bug in macro 10.
-        udword mo = getMacroOffset(0x10);
-        if (readBEudword(pBuf,mo+4) == 0x0200884f) {
-            pBuf[mo+4+3] = 0x4e;  // set begin to 0x884e
-        }
     }
     // Software Manager - Titel 2
     else if (crc1 == 0xa8566760) {

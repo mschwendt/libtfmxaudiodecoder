@@ -235,8 +235,7 @@ void TFMXDecoder::macroFunc_StartSample(VoiceVars& voice) {
 
 void TFMXDecoder::macroFunc_SetBegin(VoiceVars& voice) {
     voice.addBeginCount = 0;
-    udword start = offsets.sampleData + makeDword(0,cmd.bb,cmd.cd,cmd.ee);
-    macroFunc_SetBegin_sub( voice, start );
+    macroFunc_SetBegin_sub( voice, makeDword(0,cmd.bb,cmd.cd,cmd.ee) );
 }
 
 void TFMXDecoder::macroFunc_SetBegin_sub(VoiceVars& voice, udword start) {
@@ -455,9 +454,9 @@ void TFMXDecoder::macroFunc_AddBegin(VoiceVars& voice) {
     sdword offset = (sword)makeWord(cmd.cd,cmd.ee);
     voice.addBeginOffset = offset;
 
-    udword begin = voice.sample.start + offset;
-    if (begin < offsets.sampleData) {
-        begin = offsets.sampleData;
+    sdword begin = voice.sample.start + offset;
+    if (begin < 0) {  // no file found that would trigger this
+        begin = 0;
     }
         
     if (voice.sid.targetLength == 0) {
@@ -580,7 +579,7 @@ void TFMXDecoder::macroFunc_SampleLoop(VoiceVars& voice) {
 
 void TFMXDecoder::macroFunc_OneShot(VoiceVars& voice) {
     voice.addBeginCount = 0;
-    voice.sample.start = offsets.sampleData;
+    voice.sample.start = 0;
     voice.sample.length = 1;
     
     toPaulaStart(voice,voice.sample.start);
@@ -653,10 +652,10 @@ void TFMXDecoder::macroFunc_PlayMacro(VoiceVars& voice) {
 void TFMXDecoder::macroFunc_22(VoiceVars& voice) {  // SID setbeg
     voice.addBeginCount = 0;
     
-    voice.sid.sourceOffset = offsets.sampleData + makeDword(0,cmd.bb,cmd.cd,cmd.ee);
+    voice.sid.sourceOffset = makeDword(0,cmd.bb,cmd.cd,cmd.ee);
     voice.sample.start = voice.sid.sourceOffset;
 
-    toPaulaStart(voice, offsets.sampleData + voice.sid.targetOffset);
+    toPaulaStart(voice, voice.sid.targetOffset);
     
     voice.macro.step++;
     macroEvalAgain = true;

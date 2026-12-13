@@ -120,7 +120,7 @@ void TFMXDecoder::reset() {
 
         voice.ch->off();
         toPaulaLength(voice,1);
-        toPaulaStart(voice,offsets.sampleData);
+        toPaulaStart(voice,0);
         voice.ch->paula.volume = 0;
         voice.ch->paula.period = 0;
     }
@@ -620,8 +620,10 @@ void TFMXDecoder::dumpModule() {
 // so it can be checked and adjusted in case of out of bounds
 // access to sample data area.
 void TFMXDecoder::toPaulaStart(VoiceVars& v, udword offset) {
-    v.paulaOrig.offset = offset;
-    v.ch->paula.start = makeSamplePtr( offset );
+    // Since the Amiga custom chip DMA addresses are word-aligned,
+    // ensure the sample start offset is word-aligned here!
+    v.paulaOrig.offset = offsets.sampleData + (offset & 0xfffffffe);
+    v.ch->paula.start = makeSamplePtr( v.paulaOrig.offset );
     takeNextBufChecked(v);
 }
 

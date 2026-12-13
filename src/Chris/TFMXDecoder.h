@@ -193,8 +193,8 @@ class TFMXDecoder : public Decoder {
         } portamento;
 
         struct {
-            udword start;
-            uword length;
+            sdword start;  // with 0 at offsets.sampleData
+            uword length;  // number of words
         } sample;
 
         struct {

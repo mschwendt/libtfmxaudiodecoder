@@ -39,9 +39,9 @@ void TFMXDecoder::addBegin(VoiceVars& voice) {
         return;
     }
     voice.sample.start += voice.addBeginOffset;
-    if (voice.sample.start < offsets.sampleData) {
+    if (voice.sample.start < 0) {
         // Found only a single file that underflows by 0x10.
-        voice.sample.start = offsets.sampleData;
+        voice.sample.start = 0;
     }
     if (voice.sid.targetLength != 0) {
         voice.sid.sourceOffset = voice.sample.start;
@@ -170,31 +170,34 @@ void TFMXDecoder::sid(VoiceVars& voice) {
     if (voice.sid.targetLength == 0) {
         return;
     }
-    ubyte* pTarget = pBuf.tellBegin() + offsets.sampleData + voice.sid.targetOffset;
+    udword to = offsets.sampleData + voice.sid.targetOffset;
     udword currSourceOffset = 0;
     udword x = voice.sid.op3.offset;
     ubyte d = voice.sid.op1.interDelta>>8;
     ubyte dx = 0;
     sword cur = voice.sid.lastSample;
 
+    // Target length should be short enough for direct write-access at
+    // start of sample data, but we write via smart pointer with safety
+    // in mind.
     for (int i=voice.sid.targetLength; i>=0; i--) {
         x += voice.sid.op2.offset;
         currSourceOffset += x;
         // target sample
-        sword s = (sbyte)pBuf[voice.sid.sourceOffset + ((currSourceOffset>>16) & voice.sid.sourceLength)];
+        sword s = (sbyte)pBuf[offsets.sampleData + voice.sid.sourceOffset + ((currSourceOffset>>16) & voice.sid.sourceLength)];
         if (( d == 0 ) ||    // direct sampling mode
             ( s == cur )) {  // target reached
-            *pTarget++ = s;
+            pBuf[to++] = s;
         }
         else if ( s > cur) {  // target higher
             cur += (d+dx);
             dx = (cur > 0x7f)? 1 : 0;
             if (cur > 0x7f || cur >= s) {  // overflow or reached
                 cur = s;
-                *pTarget++ = s;
+                pBuf[to++] = s;
             }
             else {  // s > cur 
-                *pTarget++ = cur;
+                pBuf[to++] = cur;
             }
         }
         else if (s < cur) {  // target lower
@@ -202,10 +205,10 @@ void TFMXDecoder::sid(VoiceVars& voice) {
             dx = (cur < -128) ? 1 : 0;
             if (cur < -128 || cur <=s ) {  // underflow or reached
                 cur = s;
-                *pTarget++ = s;
+                pBuf[to++] = s;
             }
             else {  // cur > s
-                *pTarget++ = cur;
+                pBuf[to++] = cur;
             }
         }
     }

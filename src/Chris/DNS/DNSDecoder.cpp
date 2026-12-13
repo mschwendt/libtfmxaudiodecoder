@@ -160,7 +160,6 @@ bool DNSDecoder::init(void *data, udword length, int songNumber) {
             // Can't proceed without samples data.
             return false;
         }
-        offsets.silence = offsets.sampleData;
         // Set up smart pointer for unsigned input buffer access.
         pBuf.setBuffer(input.buf,input.bufLen);
         // Clear the first two words for one-shot samples.
@@ -307,7 +306,7 @@ void DNSDecoder::restart() {
         v.pipelineState = 0;
         v.ch->off();
         toPaulaLength(v,1);
-        toPaulaStart(v,offsets.silence);
+        toPaulaStart(v,0);
         v.ch->paula.volume = 0;
         v.ch->paula.period = 0;
     }
@@ -561,7 +560,7 @@ void DNSDecoder::triggerNote(Track& tr) {
     }             
     v.ch->off();
     udword sh = v.sampleHeader;
-    toPaulaStart(v,readBEudword(pBuf,sh)+offsets.sampleData);
+    toPaulaStart(v,readBEudword(pBuf,sh));
     toPaulaLength(v,readBEuword(pBuf,sh+6));
     if (variant.starball || variant.ptc) {
         v.pipelineState = 2;
@@ -672,7 +671,7 @@ void DNSDecoder::processPaulaPipeline(VoiceVars& v) {
     case 1:
         {
             udword sh = v.sampleHeader;
-            toPaulaStart(v,readBEudword(pBuf,sh+0x08)+offsets.sampleData);
+            toPaulaStart(v,readBEudword(pBuf,sh+0x08));
             toPaulaLength(v,readBEuword(pBuf,sh+0x0e));
             --v.pipelineState;
             break;
@@ -777,8 +776,10 @@ uword DNSDecoder::capVolume(uword volume) {
 // so it can be checked and adjusted in case of out of bounds
 // access to sample data area.
 void DNSDecoder::toPaulaStart(VoiceVars& v, udword offset) {
-    v.paulaOrig.offset = offset;
-    v.ch->paula.start = makeSamplePtr( offset );
+    // Since the Amiga custom chip DMA addresses are word-aligned,
+    // ensure the sample start offset is word-aligned here!
+    v.paulaOrig.offset = offsets.sampleData + (offset & 0xfffffffe);
+    v.ch->paula.start = makeSamplePtr( v.paulaOrig.offset );
     takeNextBufChecked(v);
 }
 
@@ -790,7 +791,7 @@ void DNSDecoder::toPaulaLength(VoiceVars& v, uword length) {
 
 void DNSDecoder::takeNextBufChecked(VoiceVars& v) {
     if (v.paulaOrig.offset >= input.len) {  // start outside sample data space
-        v.ch->paula.start = makeSamplePtr( offsets.silence );
+        v.ch->paula.start = makeSamplePtr( offsets.sampleData );
         v.ch->paula.length = 1;
     }
     // end outside sample data space

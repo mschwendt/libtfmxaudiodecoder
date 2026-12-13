@@ -64,7 +64,6 @@ class DNSDecoder : public Decoder {
         udword patterns;
         udword sampleHeaders;
         udword sampleData;
-        udword silence;
 
         // The absolute load address to be subtracted from offsets read at runtime.
         udword base;
